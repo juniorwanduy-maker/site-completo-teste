@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Paleta ARCH STUDIO (HSL) */
+    --paper: 40 22% 95%;   /* #F5F3EF */
+    --ink: 0 0% 10%;       /* #1A1A1A */
+    --sand: 35 25% 80%;    /* #D9CFC1 */
+    --stone: 30 4% 52%;    /* #8A8580 */
+    --earth: 27 17% 37%;   /* #6E5C4E */
+
+    /* Mapeamento semântico (shadcn/ui) */
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --primary: var(--ink);
+    --primary-foreground: var(--paper);
+    --muted: var(--sand);
+    --muted-foreground: 30 4% 42%;
+    --accent: var(--earth);
+    --accent-foreground: var(--paper);
+    --destructive: 8 55% 40%;
+    --destructive-foreground: var(--paper);
+    --border: var(--sand);
+    --input: var(--sand);
+    --ring: var(--earth);
+    --radius: 0px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-sand text-ink;
+  }
+
+  :focus-visible {
+    @apply outline outline-1 outline-offset-4 outline-earth;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif font-light;
+  }
+}
+
+@layer components {
+  /* Rótulo pequeno em caixa alta, ex: 01 · RESIDENCIAL */
+  .label {
+    @apply font-sans text-label uppercase text-stone;
+  }
+
+  /* Link sublinhado minimalista com acento terroso no hover */
+  .link-underline {
+    @apply relative inline-block pb-1 transition-colors duration-300 ease-soft hover:text-earth;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute bottom-0 left-0 h-px w-full origin-left bg-current transition-transform duration-300 ease-soft;
+  }
+  .link-underline:hover::after {
+    @apply scale-x-0 origin-right;
+  }
+
+  /* Imagem editorial: dessaturada, ganha cor e leve zoom no hover do grupo */
+  .img-editorial {
+    @apply h-full w-full object-cover grayscale-[70%] transition-[transform,filter] duration-700 ease-soft group-hover:scale-[1.03] group-hover:grayscale-0;
+  }
+
+  .prose-editorial p {
+    @apply mb-6 text-[1.0625rem] leading-[1.8] text-ink/85;
+  }
+  .prose-editorial h2 {
+    @apply mb-6 mt-14 font-serif text-3xl font-light tracking-tight md:text-4xl;
+  }
+  .prose-editorial blockquote {
+    @apply my-12 border-l border-sand pl-6 font-serif text-2xl font-light italic leading-snug md:text-3xl;
+  }
+}
+
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
